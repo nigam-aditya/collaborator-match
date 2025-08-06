@@ -202,7 +202,7 @@
   /* Sophisticated buttons */
   .btn-primary {
     @apply px-8 py-4 rounded-2xl font-sans font-medium transition-all duration-500;
-    @apply hover:scale-[1.02] active:scale-98;
+    @apply hover:scale-[1.02] active:scale-95;
     background: var(--gradient-primary);
     color: hsl(var(--primary-foreground));
     box-shadow: var(--shadow-primary);
@@ -228,7 +228,7 @@
 
   .btn-secondary {
     @apply px-8 py-4 rounded-2xl font-sans font-medium transition-all duration-500;
-    @apply hover:scale-[1.02] active:scale-98;
+    @apply hover:scale-[1.02] active:scale-95;
     background: var(--gradient-secondary);
     color: hsl(var(--secondary-foreground));
     box-shadow: var(--shadow-card);
@@ -237,7 +237,7 @@
 
   .btn-success {
     @apply px-8 py-4 rounded-2xl font-sans font-medium transition-all duration-500;
-    @apply hover:scale-[1.02] active:scale-98;
+    @apply hover:scale-[1.02] active:scale-95;
     background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent) / 0.8));
     color: hsl(var(--accent-foreground));
     box-shadow: var(--shadow-card);
@@ -245,7 +245,7 @@
 
   .btn-danger {
     @apply px-8 py-4 rounded-2xl font-sans font-medium transition-all duration-500;
-    @apply hover:scale-[1.02] active:scale-98;
+    @apply hover:scale-[1.02] active:scale-95;
     background: linear-gradient(135deg, hsl(var(--destructive)), hsl(var(--destructive) / 0.8));
     color: hsl(var(--destructive-foreground));
     box-shadow: var(--shadow-card);
