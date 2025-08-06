@@ -35,7 +35,7 @@ const Index = () => {
       });
     }, observerOptions);
 
-    const scrollElements = document.querySelectorAll('.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right');
+    const scrollElements = document.querySelectorAll('.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .slide-up-panel');
     scrollElements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
@@ -134,29 +134,33 @@ const Index = () => {
 
   return (
     <div className="min-h-screen font-sans">
-      {/* Floating Background Elements */}
-      <div className="floating-elements"></div>
+      {/* Modern Floating Background Elements */}
+      <div className="floating-elements">
+        <div className="element-1"></div>
+        <div className="element-2"></div>
+        <div className="element-3"></div>
+      </div>
       
       {/* Hero Section */}
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5"></div>
         <div className="relative max-w-6xl mx-auto px-8 py-24 text-center">
-          <div className="animate-float-slow">
-            <h1 className="text-7xl font-bold mb-8 hero-gradient leading-tight">
+          <div>
+            <h1 className="text-7xl font-bold mb-8 text-foreground leading-tight font-serif">
               Academic Peer Review
               <br />
               Matching Platform
             </h1>
           </div>
           
-          <p className="text-xl text-muted-foreground mb-12 max-w-4xl mx-auto leading-relaxed font-serif">
+          <p className="text-xl text-foreground mb-12 max-w-4xl mx-auto leading-relaxed font-serif opacity-80">
             An intelligent system leveraging advanced algorithms to match manuscripts with qualified reviewers. 
             Our platform analyzes research abstracts, evaluates author credentials, and identifies optimal peer reviewers 
             while automatically detecting potential conflicts of interest.
           </p>
 
           {/* Instructions Card */}
-          <div className="glass-card p-10 rounded-3xl max-w-4xl mx-auto mb-16 scroll-reveal">
+          <div className="glass-card p-10 rounded-3xl max-w-4xl mx-auto mb-16 slide-up-panel">
             <div className="flex items-center justify-center mb-8">
               <div className="w-16 h-1 bg-gradient-to-r from-primary to-secondary rounded-full"></div>
               <h3 className="text-2xl font-serif font-semibold mx-6 text-primary">Platform Instructions</h3>
@@ -208,7 +212,7 @@ const Index = () => {
       <div className="max-w-6xl mx-auto px-8 pb-24">
         
         {/* Input Section */}
-        <div className="glass-card p-12 rounded-3xl mb-12 scroll-reveal">
+        <div className="glass-card p-12 rounded-3xl mb-12 slide-up-panel">
           <div className="flex items-center mb-10">
             <h2 className="text-3xl font-serif font-bold text-primary">Manuscript Submission</h2>
             <div className="flex-1 h-px bg-gradient-to-r from-primary/20 to-transparent ml-6"></div>
@@ -271,7 +275,7 @@ const Index = () => {
 
         {/* Classification Results */}
         {mapping && (
-          <div className="glass-card p-12 rounded-3xl mb-12 scroll-reveal">
+          <div className="glass-card p-12 rounded-3xl mb-12 slide-up-panel">
             <div className="flex items-center mb-10">
               <h2 className="text-3xl font-serif font-bold text-secondary">Classification Results</h2>
               <div className="flex-1 h-px bg-gradient-to-r from-secondary/20 to-transparent ml-6"></div>
@@ -320,7 +324,7 @@ const Index = () => {
 
         {/* Domain Selection */}
         {showDomainSelection && (
-          <div className="glass-card p-12 rounded-3xl mb-12 scroll-reveal">
+          <div className="glass-card p-12 rounded-3xl mb-12 slide-up-panel">
             <div className="flex items-center mb-10">
               <h2 className="text-3xl font-serif font-bold text-accent">Reviewer Discovery</h2>
               <div className="flex-1 h-px bg-gradient-to-r from-accent/20 to-transparent ml-6"></div>
@@ -382,7 +386,7 @@ const Index = () => {
 
         {/* COI Analysis Results */}
         {results.length > 0 && coiResults && (
-          <div className="glass-card p-12 rounded-3xl mb-12 scroll-reveal">
+          <div className="glass-card p-12 rounded-3xl mb-12 slide-up-panel">
             <div className="flex items-center mb-10">
               <h2 className="text-3xl font-serif font-bold text-warning">Conflict of Interest Analysis</h2>
               <div className="flex-1 h-px bg-gradient-to-r from-warning/20 to-transparent ml-6"></div>
