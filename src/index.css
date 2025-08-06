@@ -6,56 +6,57 @@
 
 @layer base {
   :root {
-    /* Core academic colors - sophisticated blues and purples */
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    /* Light Academia Color Palette - Warm beiges and creams */
+    --background: 45 30% 97%;
+    --foreground: 35 15% 15%;
 
-    /* Card system with subtle depth */
-    --card: 240 10% 6%;
-    --card-foreground: 0 0% 98%;
+    /* Card system with warm paper tones */
+    --card: 45 25% 95%;
+    --card-foreground: 35 15% 15%;
 
-    --popover: 240 10% 6%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 45 25% 95%;
+    --popover-foreground: 35 15% 15%;
 
-    /* Primary: Academic blue with scientific feel */
-    --primary: 214 100% 65%;
-    --primary-foreground: 240 10% 3.9%;
-    --primary-glow: 214 100% 75%;
+    /* Primary: Rich academic brown */
+    --primary: 25 40% 35%;
+    --primary-foreground: 45 30% 97%;
+    --primary-glow: 25 45% 45%;
 
-    /* Secondary: Professional purple accent */
-    --secondary: 270 91% 65%;
-    --secondary-foreground: 240 10% 3.9%;
+    /* Secondary: Warm golden accent */
+    --secondary: 38 60% 55%;
+    --secondary-foreground: 35 15% 15%;
 
-    /* Muted tones for sophisticated contrast */
-    --muted: 240 5% 15%;
-    --muted-foreground: 240 5% 64%;
+    /* Muted tones for elegant contrast */
+    --muted: 40 15% 85%;
+    --muted-foreground: 35 20% 45%;
 
-    /* Accent: Scientific green for success states */
-    --accent: 142 76% 56%;
-    --accent-foreground: 240 10% 3.9%;
+    /* Accent: Deep forest green for success */
+    --accent: 140 30% 40%;
+    --accent-foreground: 45 30% 97%;
 
     /* Warning and danger states */
-    --warning: 38 92% 50%;
-    --warning-foreground: 240 10% 3.9%;
+    --warning: 35 80% 50%;
+    --warning-foreground: 45 30% 97%;
     
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 10 75% 55%;
+    --destructive-foreground: 45 30% 97%;
 
-    /* Borders and inputs with subtle contrast */
-    --border: 240 5% 20%;
-    --input: 240 5% 15%;
-    --ring: 214 100% 65%;
+    /* Borders and inputs with subtle warmth */
+    --border: 40 20% 80%;
+    --input: 45 20% 92%;
+    --ring: 25 40% 35%;
 
-    /* Beautiful gradients for modern appeal */
-    --gradient-primary: linear-gradient(135deg, hsl(214 100% 65%), hsl(270 91% 65%));
-    --gradient-secondary: linear-gradient(135deg, hsl(270 91% 65%), hsl(142 76% 56%));
-    --gradient-bg: linear-gradient(135deg, hsl(240 10% 3.9%), hsl(240 15% 6%));
-    --gradient-card: linear-gradient(135deg, hsl(240 10% 6%), hsl(240 8% 8%));
+    /* Elegant gradients for academia */
+    --gradient-primary: linear-gradient(135deg, hsl(25 40% 35%), hsl(38 60% 55%));
+    --gradient-secondary: linear-gradient(135deg, hsl(38 60% 55%), hsl(140 30% 40%));
+    --gradient-bg: linear-gradient(135deg, hsl(45 30% 97%), hsl(42 25% 94%));
+    --gradient-card: linear-gradient(135deg, hsl(45 25% 95%), hsl(42 20% 92%));
+    --gradient-accent: radial-gradient(ellipse at top, hsl(38 60% 55% / 0.1), transparent);
 
-    /* Elegant shadows with color */
-    --shadow-primary: 0 10px 40px -10px hsl(214 100% 65% / 0.3);
-    --shadow-card: 0 8px 30px -5px hsl(240 10% 3.9% / 0.4);
-    --shadow-glow: 0 0 50px hsl(214 100% 75% / 0.3);
+    /* Sophisticated shadows */
+    --shadow-primary: 0 8px 32px -8px hsl(25 40% 35% / 0.2);
+    --shadow-card: 0 4px 24px -4px hsl(35 20% 50% / 0.15);
+    --shadow-glow: 0 0 40px hsl(38 60% 55% / 0.2);
 
     /* Smooth transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -131,95 +132,244 @@
   }
 }
 
-/* Custom animations and components */
+/* Enhanced Academia Design System */
 @layer components {
-  .glass-card {
-    @apply backdrop-blur-sm border border-border/50;
-    background: var(--gradient-card);
-    box-shadow: var(--shadow-card);
+  /* Floating Academic Elements */
+  .floating-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
   }
 
+  .floating-elements::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: var(--gradient-accent);
+    border-radius: 50%;
+    top: 10%;
+    left: 80%;
+    animation: drift 20s ease-in-out infinite;
+  }
+
+  .floating-elements::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(ellipse at center, hsl(140 30% 40% / 0.05), transparent);
+    border-radius: 50%;
+    bottom: 20%;
+    left: 10%;
+    animation: drift 25s ease-in-out infinite reverse;
+  }
+
+  /* Glass morphism cards with academia feel */
+  .glass-card {
+    @apply backdrop-blur-lg border border-border/40;
+    background: linear-gradient(135deg, 
+      hsl(var(--card) / 0.8), 
+      hsl(var(--card) / 0.6)
+    );
+    box-shadow: var(--shadow-card), 
+                inset 0 1px 0 hsl(var(--foreground) / 0.1);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow), 
+                inset 0 1px 0 hsl(var(--foreground) / 0.15);
+  }
+
+  /* Professional typography */
   .hero-gradient {
     background: var(--gradient-primary);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    font-family: 'Crimson Text', serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
+  /* Sophisticated buttons */
   .btn-primary {
-    @apply px-6 py-3 rounded-xl font-semibold transition-all duration-300;
-    @apply hover:scale-105 hover:shadow-lg active:scale-95;
+    @apply px-8 py-4 rounded-2xl font-sans font-medium transition-all duration-500;
+    @apply hover:scale-[1.02] active:scale-98;
     background: var(--gradient-primary);
     color: hsl(var(--primary-foreground));
     box-shadow: var(--shadow-primary);
+    border: 1px solid hsl(var(--primary) / 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-primary:hover::before {
+    left: 100%;
   }
 
   .btn-secondary {
-    @apply px-6 py-3 rounded-xl font-semibold transition-all duration-300;
-    @apply hover:scale-105 hover:shadow-lg active:scale-95;
+    @apply px-8 py-4 rounded-2xl font-sans font-medium transition-all duration-500;
+    @apply hover:scale-[1.02] active:scale-98;
     background: var(--gradient-secondary);
     color: hsl(var(--secondary-foreground));
+    box-shadow: var(--shadow-card);
+    border: 1px solid hsl(var(--secondary) / 0.2);
   }
 
   .btn-success {
-    @apply px-6 py-3 rounded-xl font-semibold transition-all duration-300;
-    @apply hover:scale-105 hover:shadow-lg active:scale-95;
-    background: hsl(var(--accent));
+    @apply px-8 py-4 rounded-2xl font-sans font-medium transition-all duration-500;
+    @apply hover:scale-[1.02] active:scale-98;
+    background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent) / 0.8));
     color: hsl(var(--accent-foreground));
+    box-shadow: var(--shadow-card);
   }
 
   .btn-danger {
-    @apply px-6 py-3 rounded-xl font-semibold transition-all duration-300;
-    @apply hover:scale-105 hover:shadow-lg active:scale-95;
-    background: hsl(var(--destructive));
+    @apply px-8 py-4 rounded-2xl font-sans font-medium transition-all duration-500;
+    @apply hover:scale-[1.02] active:scale-98;
+    background: linear-gradient(135deg, hsl(var(--destructive)), hsl(var(--destructive) / 0.8));
     color: hsl(var(--destructive-foreground));
+    box-shadow: var(--shadow-card);
   }
 
+  /* Enhanced form inputs */
   .input-field {
-    @apply w-full p-4 rounded-xl border border-border bg-input text-foreground;
-    @apply focus:ring-2 focus:ring-primary focus:border-transparent;
-    @apply transition-all duration-300 placeholder:text-muted-foreground;
-    background: hsl(var(--input));
+    @apply w-full p-5 rounded-2xl border border-border bg-input text-foreground font-sans;
+    @apply focus:ring-2 focus:ring-primary/50 focus:border-primary;
+    @apply transition-all duration-400 placeholder:text-muted-foreground;
+    background: linear-gradient(135deg, hsl(var(--input)), hsl(var(--input) / 0.8));
+    box-shadow: inset 0 2px 4px hsl(var(--border) / 0.1);
   }
 
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
+  .input-field:focus {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-primary), inset 0 2px 4px hsl(var(--border) / 0.1);
   }
 
-  .animate-glow {
-    animation: glow 3s ease-in-out infinite alternate;
-  }
-
-  .animate-slide-up {
-    animation: slideUp 0.6s ease-out;
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes glow {
-  from {
-    box-shadow: var(--shadow-primary);
-  }
-  to {
-    box-shadow: var(--shadow-glow);
-  }
-}
-
-@keyframes slideUp {
-  from {
+  /* Scroll-triggered animations */
+  .scroll-reveal {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(50px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
-  to {
+
+  .scroll-reveal.visible {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  .scroll-reveal-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .scroll-reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .scroll-reveal-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .scroll-reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Staggered animations */
+  .stagger-1 { transition-delay: 0.1s; }
+  .stagger-2 { transition-delay: 0.2s; }
+  .stagger-3 { transition-delay: 0.3s; }
+  .stagger-4 { transition-delay: 0.4s; }
+
+  /* Professional table styling */
+  .academic-table {
+    @apply w-full border-collapse overflow-hidden rounded-2xl;
+    background: linear-gradient(135deg, hsl(var(--card)), hsl(var(--card) / 0.9));
+    box-shadow: var(--shadow-card);
+  }
+
+  .academic-table th {
+    @apply p-5 text-left font-serif font-semibold text-foreground;
+    background: linear-gradient(135deg, hsl(var(--muted)), hsl(var(--muted) / 0.8));
+    border-bottom: 1px solid hsl(var(--border));
+  }
+
+  .academic-table td {
+    @apply p-5 border-b border-border/30;
+    transition: background-color 0.3s ease;
+  }
+
+  .academic-table tr:hover td {
+    background: hsl(var(--muted) / 0.3);
+  }
+
+  /* Floating decorative elements */
+  .animate-float {
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float 12s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulseSoft 4s ease-in-out infinite;
+  }
+}
+
+/* Advanced Keyframes */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+}
+
+@keyframes drift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-20px, -10px) scale(1.1);
+  }
+  66% {
+    transform: translate(10px, -20px) scale(0.9);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
   }
 }
