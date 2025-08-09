@@ -220,11 +220,11 @@ const Index = () => {
           
           <div className="space-y-8">
             <div className="scroll-reveal-left stagger-1">
-              <label className="block text-lg font-serif font-semibold mb-4 text-foreground">
+              <label className="block text-lg font-semibold mb-4 text-foreground">
                 Research Abstract
               </label>
               <textarea
-                className="input-field min-h-[180px] resize-y text-base leading-relaxed"
+                className="simple-input min-h-[180px] resize-y text-base leading-relaxed"
                 rows={8}
                 value={manuscript}
                 onChange={(e) => setManuscript(e.target.value)}
@@ -234,11 +234,11 @@ const Index = () => {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               <div className="scroll-reveal-left stagger-2">
-                <label className="block text-lg font-serif font-semibold mb-4 text-foreground">
+                <label className="block text-lg font-semibold mb-4 text-foreground">
                   Author Names
                 </label>
                 <textarea
-                  className="input-field min-h-[140px] resize-y"
+                  className="simple-input min-h-[140px] resize-y"
                   rows={6}
                   value={authors}
                   onChange={(e) => setAuthors(e.target.value)}
@@ -248,11 +248,11 @@ const Index = () => {
               </div>
 
               <div className="scroll-reveal-right stagger-2">
-                <label className="block text-lg font-serif font-semibold mb-4 text-foreground">
+                <label className="block text-lg font-semibold mb-4 text-foreground">
                   Institutional Affiliations
                 </label>
                 <textarea
-                  className="input-field min-h-[140px] resize-y"
+                  className="simple-input min-h-[140px] resize-y"
                   rows={6}
                   value={institutions}
                   onChange={(e) => setInstitutions(e.target.value)}
@@ -266,8 +266,16 @@ const Index = () => {
               <button 
                 className={`w-full ${isButtonClicked ? 'btn-success' : 'btn-primary'} text-xl py-6`}
                 onClick={handleSubmit}
+                disabled={isButtonClicked}
               >
-                {isButtonClicked ? "✓ Analysis Complete" : "Begin Manuscript Analysis"}
+                {isButtonClicked ? (
+                  <div className="flex items-center justify-center gap-2">
+                    <div className="spinner"></div>
+                    Analysis Complete
+                  </div>
+                ) : (
+                  "Begin Manuscript Analysis"
+                )}
               </button>
             </div>
           </div>

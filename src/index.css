@@ -130,6 +130,7 @@
     background: var(--gradient-bg);
     min-height: 100vh;
     color: hsl(0 0% 0%);
+    font-family: 'Domine', serif;
   }
 }
 
@@ -205,22 +206,17 @@
     animation: slowSpin 50s linear infinite;
   }
 
-  /* Glass morphism cards with academia feel */
-  .glass-card {
+  /* Simple cards without gradients */
+  .glass-card, .simple-card {
     @apply backdrop-blur-lg border border-border/40;
-    background: linear-gradient(135deg, 
-      hsl(var(--card) / 0.8), 
-      hsl(var(--card) / 0.6)
-    );
-    box-shadow: var(--shadow-card), 
-                inset 0 1px 0 hsl(var(--foreground) / 0.1);
+    background: hsl(var(--card));
+    box-shadow: var(--shadow-card);
     transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
 
-  .glass-card:hover {
+  .glass-card:hover, .simple-card:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow-glow), 
-                inset 0 1px 0 hsl(var(--foreground) / 0.15);
+    box-shadow: var(--shadow-glow);
   }
 
   /* Professional typography */
@@ -234,11 +230,11 @@
     letter-spacing: -0.02em;
   }
 
-  /* Sophisticated buttons */
-  .btn-primary {
-    @apply px-8 py-4 rounded-2xl font-sans font-medium transition-all duration-500;
+  /* Simple buttons without gradients */
+  .btn-primary, .simple-btn {
+    @apply px-8 py-4 rounded-2xl font-medium transition-all duration-300;
     @apply hover:scale-[1.02] active:scale-95;
-    background: var(--gradient-primary);
+    background: hsl(var(--primary));
     color: hsl(var(--primary-foreground));
     box-shadow: var(--shadow-primary);
     border: 1px solid hsl(var(--primary) / 0.2);
@@ -246,44 +242,52 @@
     overflow: hidden;
   }
 
-  .btn-primary::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-    transition: left 0.5s;
-  }
-
-  .btn-primary:hover::before {
-    left: 100%;
-  }
-
   .btn-secondary {
-    @apply px-8 py-4 rounded-2xl font-sans font-medium transition-all duration-500;
+    @apply px-8 py-4 rounded-2xl font-medium transition-all duration-300;
     @apply hover:scale-[1.02] active:scale-95;
-    background: var(--gradient-secondary);
+    background: hsl(var(--secondary));
     color: hsl(var(--secondary-foreground));
     box-shadow: var(--shadow-card);
     border: 1px solid hsl(var(--secondary) / 0.2);
   }
 
   .btn-success {
-    @apply px-8 py-4 rounded-2xl font-sans font-medium transition-all duration-500;
+    @apply px-8 py-4 rounded-2xl font-medium transition-all duration-300;
     @apply hover:scale-[1.02] active:scale-95;
-    background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent) / 0.8));
+    background: hsl(var(--accent));
     color: hsl(var(--accent-foreground));
     box-shadow: var(--shadow-card);
   }
 
   .btn-danger {
-    @apply px-8 py-4 rounded-2xl font-sans font-medium transition-all duration-500;
+    @apply px-8 py-4 rounded-2xl font-medium transition-all duration-300;
     @apply hover:scale-[1.02] active:scale-95;
-    background: linear-gradient(135deg, hsl(var(--destructive)), hsl(var(--destructive) / 0.8));
+    background: hsl(var(--destructive));
     color: hsl(var(--destructive-foreground));
     box-shadow: var(--shadow-card);
+  }
+
+  /* Simple input styling */
+  .simple-input {
+    @apply w-full p-3 rounded-xl border border-border bg-input text-foreground;
+    @apply focus:ring-2 focus:ring-primary/50 focus:border-primary;
+    @apply transition-all duration-300 placeholder:text-muted-foreground;
+    background: hsl(var(--input));
+  }
+
+  /* Loading spinner */
+  .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid hsl(var(--primary-foreground) / 0.3);
+    border-top: 2px solid hsl(var(--primary-foreground));
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
   }
 
   /* Enhanced form inputs */
