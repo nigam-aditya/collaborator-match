@@ -170,7 +170,7 @@ const Index = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
               <div className="space-y-6">
                 <div className="flex items-start gap-4 scroll-reveal-left stagger-1">
-                  <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-r from-primary to-primary-glow rounded-xl flex items-center justify-center text-sm font-bold text-primary-foreground">1</div>
+                  <div className="flex-shrink-0 w-10 h-10 bg-primary text-primary-foreground rounded-xl flex items-center justify-center text-sm font-bold">1</div>
                   <div>
                     <h4 className="font-serif font-semibold text-lg mb-2">Submit Manuscript</h4>
                     <p className="text-muted-foreground">Enter your research abstract in the designated text field below</p>
@@ -178,7 +178,7 @@ const Index = () => {
                 </div>
                 
                 <div className="flex items-start gap-4 scroll-reveal-left stagger-2">
-                  <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-r from-secondary to-accent rounded-xl flex items-center justify-center text-sm font-bold text-secondary-foreground">2</div>
+                  <div className="flex-shrink-0 w-10 h-10 bg-secondary text-secondary-foreground rounded-xl flex items-center justify-center text-sm font-bold">2</div>
                   <div>
                     <h4 className="font-serif font-semibold text-lg mb-2">Author Information</h4>
                     <p className="text-muted-foreground">Provide author names and institutional affiliations, one per line</p>
@@ -188,7 +188,7 @@ const Index = () => {
               
               <div className="space-y-6">
                 <div className="flex items-start gap-4 scroll-reveal-right stagger-3">
-                  <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-r from-accent to-secondary rounded-xl flex items-center justify-center text-sm font-bold text-accent-foreground">3</div>
+                  <div className="flex-shrink-0 w-10 h-10 bg-accent text-accent-foreground rounded-xl flex items-center justify-center text-sm font-bold">3</div>
                   <div>
                     <h4 className="font-serif font-semibold text-lg mb-2">Analyze & Classify</h4>
                     <p className="text-muted-foreground">Run classification to categorize your manuscript by domain and field</p>
@@ -196,7 +196,7 @@ const Index = () => {
                 </div>
                 
                 <div className="flex items-start gap-4 scroll-reveal-right stagger-4">
-                  <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-xl flex items-center justify-center text-sm font-bold text-primary-foreground">4</div>
+                  <div className="flex-shrink-0 w-10 h-10 bg-primary text-primary-foreground rounded-xl flex items-center justify-center text-sm font-bold">4</div>
                   <div>
                     <h4 className="font-serif font-semibold text-lg mb-2">Find Reviewers</h4>
                     <p className="text-muted-foreground">Select your domain and receive personalized reviewer recommendations</p>

@@ -40,7 +40,7 @@ const Login = ({ onLogin }: LoginProps) => {
         <div className="simple-card p-12 rounded-3xl max-w-md w-full">
           <div className="text-center mb-10">
             <h1 className="text-4xl font-bold mb-4 text-foreground font-domine">
-              Academic Platform
+              PeerMatch
             </h1>
             <p className="text-muted-foreground text-lg">
               Please sign in to continue
@@ -91,13 +91,6 @@ const Login = ({ onLogin }: LoginProps) => {
               )}
             </Button>
           </form>
-          
-          <div className="mt-8 p-4 bg-muted/20 rounded-xl text-center">
-            <p className="text-sm text-muted-foreground">
-              Test credentials:<br />
-              <span className="font-medium">testuser / testpeermatch</span>
-            </p>
-          </div>
         </div>
       </div>
     </div>
