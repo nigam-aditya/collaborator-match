@@ -72,7 +72,6 @@ const Index = () => {
       setShowDomainSelection(true);
       setResults([]);
       setCoiResults(null);
-      setIsAnalysisComplete(true);
       
       console.log("✅ State updated - label:", data.label, "mapping:", data.mapping);
     } catch (error) {
