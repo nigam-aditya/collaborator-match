@@ -12,6 +12,8 @@ const Index = () => {
   const [selectedDomain, setSelectedDomain] = useState("");
   const [showDomainSelection, setShowDomainSelection] = useState(false);
   const [isDomainAnalysisClicked, setIsDomainAnalysisClicked] = useState(false);
+  const [isAnalysisComplete, setIsAnalysisComplete] = useState(false);
+  const [isDomainComplete, setIsDomainComplete] = useState(false);
   
   const domains = [
     "Social Sciences",
@@ -70,11 +72,13 @@ const Index = () => {
       setShowDomainSelection(true);
       setResults([]);
       setCoiResults(null);
+      setIsAnalysisComplete(true);
       
       console.log("✅ State updated - label:", data.label, "mapping:", data.mapping);
     } catch (error) {
       console.error("❌ ERROR in handleSubmit:", error);
       alert(`Error: ${error.message}`);
+      setIsButtonClicked(false); // Reset on error
     }
   };
 
@@ -97,8 +101,10 @@ const Index = () => {
       console.log("📦 Domain analysis response:", data);
       setResults(data.authors);
       setCoiResults(data.coi_results);
+      setIsDomainComplete(true);
     } catch (error) {
       console.error("ERROR", error);
+      setIsDomainAnalysisClicked(false); // Reset on error
     }
   };
 
@@ -114,6 +120,8 @@ const Index = () => {
     setSelectedDomain("");
     setShowDomainSelection(false);
     setIsDomainAnalysisClicked(false);
+    setIsAnalysisComplete(false);
+    setIsDomainComplete(false);
   };
 
   useEffect(() => {
@@ -264,14 +272,16 @@ const Index = () => {
 
             <div className="pt-6 scroll-reveal stagger-3">
               <button 
-                className={`w-full ${isButtonClicked ? 'btn-success' : 'btn-primary'} text-xl py-6`}
+                className={`w-full ${isAnalysisComplete ? 'btn-success' : isButtonClicked ? 'btn-primary' : 'btn-primary'} text-xl py-6`}
                 onClick={handleSubmit}
                 disabled={isButtonClicked}
               >
-                {isButtonClicked ? (
+                {isAnalysisComplete ? (
+                  "Complete"
+                ) : isButtonClicked ? (
                   <div className="flex items-center justify-center gap-2">
                     <div className="spinner"></div>
-                    Analysis Complete
+                    Loading...
                   </div>
                 ) : (
                   "Begin Manuscript Analysis"
@@ -382,11 +392,20 @@ const Index = () => {
             
             <div className="scroll-reveal">
               <button 
-                className={`w-full ${isDomainAnalysisClicked ? 'btn-success' : 'btn-secondary'} text-xl py-6`}
+                className={`w-full ${isDomainComplete ? 'btn-success' : isDomainAnalysisClicked ? 'btn-secondary' : 'btn-secondary'} text-xl py-6`}
                 onClick={handleDomainAnalysis}
-                disabled={!selectedDomain}
+                disabled={!selectedDomain || isDomainAnalysisClicked}
               >
-                {isDomainAnalysisClicked ? "Analyzing Reviewer Database..." : "Discover Qualified Reviewers"}
+                {isDomainComplete ? (
+                  "Complete"
+                ) : isDomainAnalysisClicked ? (
+                  <div className="flex items-center justify-center gap-2">
+                    <div className="spinner"></div>
+                    Loading...
+                  </div>
+                ) : (
+                  "Discover Qualified Reviewers"
+                )}
               </button>
             </div>
           </div>
