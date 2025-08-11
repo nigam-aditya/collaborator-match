@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 
-const Index = () => {
+function App() {
   const [manuscript, setManuscript] = useState("");
   const [authors, setAuthors] = useState("");
   const [institutions, setInstitutions] = useState("");
@@ -48,7 +48,7 @@ const Index = () => {
     setIsButtonClicked(true);
     try {
       console.log("📤 Sending request to backend...");
-      const res = await fetch("https://stilladiyogi--expertise-api-flask-server.modal.run/run_pipeline", {
+      const res = await fetch("http://127.0.0.1:5001/run_pipeline", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ manuscript, authors, institutions }),
@@ -90,7 +90,7 @@ const Index = () => {
     setIsDomainAnalysisClicked(true);
     try {
       console.log("🔍 Sending domain analysis request with domain:", selectedDomain);
-      const res = await fetch("https://stilladiyogi--expertise-api-flask-server.modal.run/run_pipeline", {
+      const res = await fetch("http://127.0.0.1:5001/run_pipeline", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ manuscript, authors, institutions, domain: selectedDomain }),
@@ -559,4 +559,4 @@ const Index = () => {
   );
 };
 
-export default Index;
+export default App;
