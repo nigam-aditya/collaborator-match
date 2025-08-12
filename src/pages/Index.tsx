@@ -8,6 +8,7 @@ function App() {
   const [mapping, setMapping] = useState(null);
   const [results, setResults] = useState([]);
   const [coiResults, setCoiResults] = useState(null);
+  const [selectedPaper, setSelectedPaper] = useState(null);
   const [isButtonClicked, setIsButtonClicked] = useState(false);
   const [selectedDomain, setSelectedDomain] = useState("");
   const [showDomainSelection, setShowDomainSelection] = useState(false);
@@ -154,16 +155,16 @@ function App() {
         <div className="relative max-w-6xl mx-auto px-8 py-24 text-center">
           <div>
             <h1 className="text-7xl font-bold mb-8 text-foreground leading-tight font-serif">
-              Academic Peer Review
+              Academic Peer Reviewer
               <br />
               Matching Platform
             </h1>
           </div>
           
           <p className="text-xl text-foreground mb-12 max-w-4xl mx-auto leading-relaxed font-serif opacity-80">
-            An intelligent system leveraging advanced algorithms to match manuscripts with qualified reviewers. 
-            Our platform analyzes research abstracts, evaluates author credentials, and identifies optimal peer reviewers 
-            while automatically detecting potential conflicts of interest.
+            A platform has been developed to streamline editors' workflows by enhancing their peer-reviewer database management. 
+            Built on comprehensive data spanning 2020-2024, the platform analyzes research abstracts, automatically classifies them by subject area,
+            evaluates authors' credentials and expertise, detects potential conflicts of interest, and generates suggestions for suitable peer-reviewers based on these analyses.
           </p>
 
           {/* Instructions Card */}
@@ -180,7 +181,7 @@ function App() {
                   <div className="flex-shrink-0 w-10 h-10 bg-primary text-primary-foreground rounded-xl flex items-center justify-center text-sm font-bold">1</div>
                   <div>
                     <h4 className="font-serif font-semibold text-lg mb-2">Submit Manuscript</h4>
-                    <p className="text-muted-foreground">Enter your research abstract in the designated text field below</p>
+                    <p className="text-muted-foreground">Enter your research abstract in the text field below</p>
                   </div>
                 </div>
                 
@@ -188,7 +189,7 @@ function App() {
                   <div className="flex-shrink-0 w-10 h-10 bg-secondary text-secondary-foreground rounded-xl flex items-center justify-center text-sm font-bold">2</div>
                   <div>
                     <h4 className="font-serif font-semibold text-lg mb-2">Author Information</h4>
-                    <p className="text-muted-foreground">Provide author names and institutional affiliations, one per line</p>
+                    <p className="text-muted-foreground">Provide author names and institutional affiliations, comma separated</p>
                   </div>
                 </div>
               </div>
@@ -198,7 +199,7 @@ function App() {
                   <div className="flex-shrink-0 w-10 h-10 bg-accent text-accent-foreground rounded-xl flex items-center justify-center text-sm font-bold">3</div>
                   <div>
                     <h4 className="font-serif font-semibold text-lg mb-2">Analyze & Classify</h4>
-                    <p className="text-muted-foreground">Run classification to categorize your manuscript by domain and field</p>
+                    <p className="text-muted-foreground">Run classification to categorize your manuscript by filed and domain</p>
                   </div>
                 </div>
                 
@@ -206,7 +207,7 @@ function App() {
                   <div className="flex-shrink-0 w-10 h-10 bg-primary text-primary-foreground rounded-xl flex items-center justify-center text-sm font-bold">4</div>
                   <div>
                     <h4 className="font-serif font-semibold text-lg mb-2">Find Reviewers</h4>
-                    <p className="text-muted-foreground">Select your domain and receive personalized reviewer recommendations</p>
+                    <p className="text-muted-foreground">Select your domain and receive reviewer recommendations</p>
                   </div>
                 </div>
               </div>
@@ -235,7 +236,7 @@ function App() {
                 rows={8}
                 value={manuscript}
                 onChange={(e) => setManuscript(e.target.value)}
-                placeholder="Please enter your manuscript abstract here. Include key findings, methodology, and research objectives..."
+                placeholder="Please enter your manuscript abstract here"
               />
             </div>
 
@@ -249,9 +250,9 @@ function App() {
                   rows={6}
                   value={authors}
                   onChange={(e) => setAuthors(e.target.value)}
-                  placeholder="Dr. Jane Smith&#10;Prof. John Doe&#10;Dr. Sarah Johnson"
+                  placeholder="Dr. Jane Smith, Prof. John Doe"
                 />
-                <p className="text-sm text-muted-foreground mt-2 italic">One author per line</p>
+                <p className="text-sm text-muted-foreground mt-2 italic">Separated by comma</p>
               </div>
 
               <div className="scroll-reveal-right stagger-2">
@@ -265,15 +266,15 @@ function App() {
                   onChange={(e) => setInstitutions(e.target.value)}
                   placeholder="Harvard University&#10;MIT&#10;Stanford University"
                 />
-                <p className="text-sm text-muted-foreground mt-2 italic">One institution per line</p>
+                <p className="text-sm text-muted-foreground mt-2 italic">Separated by comma</p>
               </div>
             </div>
 
             <div className="pt-6 scroll-reveal stagger-3">
               <button 
-                className={`w-full ${isAnalysisComplete ? 'btn-success' : isButtonClicked ? 'btn-primary' : 'btn-primary'} text-xl py-6`}
+                className={`w-full ${isAnalysisComplete ? 'btn-success' : 'btn-primary'} text-xl py-6`}
                 onClick={handleSubmit}
-                disabled={isButtonClicked}
+                disabled={!selectedPaper || isButtonClicked}  // Updated disabled logic
               >
                 {isAnalysisComplete ? (
                   "Complete"
@@ -283,7 +284,7 @@ function App() {
                     Loading...
                   </div>
                 ) : (
-                  "Begin Manuscript Analysis"
+                  "Run Classification"
                 )}
               </button>
             </div>
