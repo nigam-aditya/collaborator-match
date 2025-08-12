@@ -551,7 +551,7 @@ function App() {
                       <td>
                         {r.orcid ? (
                           <a 
-                            href={`https://orcid.org/${r.orcid}`}
+                            href={r.orcid}
                             target="_blank" 
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 text-secondary hover:text-primary transition-colors duration-300 font-medium underline decoration-secondary/30 hover:decoration-primary font-mono text-sm"
