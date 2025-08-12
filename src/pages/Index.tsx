@@ -265,7 +265,7 @@ function App() {
                   rows={6}
                   value={institutions}
                   onChange={(e) => setInstitutions(e.target.value)}
-                  placeholder="Harvard University&#10;MIT&#10;Stanford University"
+                  placeholder="University of Manchester"
                 />
                 <p className="text-sm text-muted-foreground mt-2 italic">Separated by comma</p>
               </div>
@@ -378,12 +378,18 @@ function App() {
                     ${selectedDomain === domain 
                       ? 'border-primary bg-gradient-to-r from-primary/10 to-secondary/10 shadow-lg' 
                       : 'border-border/50 hover:border-primary/30 hover:bg-primary/5'}`}
+                  onClick={() => setSelectedDomain(domain)}
                 >
                   <input
                     type="radio"
+                    name="domain-selection"
                     value={domain}
                     checked={selectedDomain === domain}
-                    onChange={() => setSelectedDomain(domain)}
+                    onChange={(e) => {
+                      if (e.target.checked) {
+                        setSelectedDomain(domain);
+                    }
+                    }}
                     className="w-5 h-5 text-primary border-2 border-primary/30 focus:ring-primary/50"
                   />
                   <span className="font-serif font-medium text-lg">{domain}</span>
@@ -493,8 +499,7 @@ function App() {
             
             <div className="bg-gradient-to-r from-accent/5 to-secondary/5 border border-accent/20 rounded-2xl p-8 mb-10 scroll-reveal-left">
               <p className="text-muted-foreground text-lg leading-relaxed font-serif">
-                The following researchers have been identified as highly qualified reviewers for your manuscript. 
-                They possess relevant expertise in your research domain and have been cleared of any conflicts of interest.
+                The following researchers have been matched for your manuscript. 
               </p>
             </div>
             
@@ -502,10 +507,10 @@ function App() {
               <table className="academic-table">
                 <thead>
                   <tr>
-                    <th className="font-serif">Reviewer Name</th>
-                    <th className="font-serif">Expertise Score</th>
-                    <th className="font-serif">Academic Domain</th>
-                    <th className="font-serif">Profile Link</th>
+                    <th className="font-serif">Name</th>
+                    <th className="font-serif">Score</th>
+                    <th className="font-serif">Domain</th>
+                    <th className="font-serif">Profile</th>
                   </tr>
                 </thead>
                 <tbody>
