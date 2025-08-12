@@ -443,10 +443,6 @@ function App() {
                 <div className="text-3xl font-bold text-destructive font-serif">{coiResults.direct_conflicts.length}</div>
                 <div className="text-sm text-muted-foreground font-medium mt-1">Direct</div>
               </div>
-              <div className="bg-gradient-to-br from-warning/10 to-warning/5 p-6 rounded-2xl text-center scroll-reveal-right stagger-2">
-                <div className="text-3xl font-bold text-warning font-serif">{coiResults.indirect_conflicts.length}</div>
-                <div className="text-sm text-muted-foreground font-medium mt-1">Indirect</div>
-              </div>
               <div className="bg-gradient-to-br from-accent/10 to-accent/5 p-6 rounded-2xl text-center scroll-reveal-right stagger-1">
                 <div className="text-3xl font-bold text-accent font-serif">{coiResults.coworker_conflicts.length}</div>
                 <div className="text-sm text-muted-foreground font-medium mt-1">Institutional</div>
@@ -475,7 +471,6 @@ function App() {
                           <td>
                             <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
                               author.conflict_type === 'direct' ? 'bg-destructive/20 text-destructive' :
-                              author.conflict_type === 'indirect' ? 'bg-warning/20 text-warning' :
                               author.conflict_type === 'coworker' ? 'bg-accent/20 text-accent' :
                               'bg-primary/20 text-primary'
                             }`}>
@@ -515,6 +510,9 @@ function App() {
                     <th className="font-serif">Score</th>
                     <th className="font-serif">Domain</th>
                     <th className="font-serif">Profile</th>
+                    <th className="font-serif">ORCID</th>
+                    <th className="font-serif">Paper</th>
+                    <th className="font-serif">h-index</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -529,22 +527,68 @@ function App() {
                           <div className="w-16 h-2 bg-muted rounded-full overflow-hidden">
                             <div 
                               className="h-full bg-gradient-to-r from-primary to-secondary transition-all duration-1000"
-                              style={{ width: `${Math.min((r.score * 100), 100)}%` }}
+                              style={{ width: `${Math.min(((r.score || 0) * 100), 100)}%` }}
                             ></div>
                           </div>
                         </div>
                       </td>
-                      <td className="text-muted-foreground font-medium">{r.domain || "Multidisciplinary"}</td>
+                      <td className="text-muted-foreground font-medium">{r.domain || "Unknown"}</td>
                       <td>
-                        <a 
-                          href={r.author_id} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-primary hover:text-secondary transition-colors duration-300 font-medium underline decoration-primary/30 hover:decoration-secondary"
-                        >
-                          View Profile
-                          <span className="text-xs">↗</span>
-                        </a>
+                        {r.author_id ? (
+                          <a 
+                            href={r.author_id} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-primary hover:text-secondary transition-colors duration-300 font-medium underline decoration-primary/30 hover:decoration-secondary"
+                          >
+                            View Profile
+                            <span className="text-xs">↗</span>
+                          </a>
+                        ) : (
+                          <span className="text-muted-foreground italic">N/A</span>
+                        )}
+                      </td>
+                      <td>
+                        {r.orcid ? (
+                          <a 
+                            href={`https://orcid.org/${r.orcid}`}
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-secondary hover:text-primary transition-colors duration-300 font-medium underline decoration-secondary/30 hover:decoration-primary font-mono text-sm"
+                          >
+                            {r.orcid}
+                            <span className="text-xs">↗</span>
+                          </a>
+                        ) : (
+                          <span className="text-muted-foreground italic">N/A</span>
+                        )}
+                      </td>
+                      <td>
+                        {r.paper_id ? (
+                          <a 
+                            href={r.paper_id}
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-accent hover:text-primary transition-colors duration-300 font-medium underline decoration-accent/30 hover:decoration-primary font-mono text-sm"
+                          >
+                            View Paper
+                            <span className="text-xs">↗</span>
+                          </a>
+                        ) : (
+                          <span className="text-muted-foreground italic">N/A</span>
+                        )}
+                      </td>
+                      <td>
+                        <div className="flex items-center gap-2">
+                          <span className="px-3 py-1 rounded-full bg-gradient-to-r from-accent/20 to-secondary/20 text-accent font-bold text-sm">
+                            {r.h_index || 0}
+                          </span>
+                          {r.h_index > 50 && (
+                            <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-semibold">
+                              High Impact
+                            </span>
+                          )}
+                        </div>
                       </td>
                     </tr>
                   ))}
