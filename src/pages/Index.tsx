@@ -376,23 +376,27 @@ function App() {
                   className={`flex items-center gap-4 p-6 rounded-2xl border-2 cursor-pointer transition-all duration-500 
                     scroll-reveal ${index % 2 === 0 ? 'scroll-reveal-left' : 'scroll-reveal-right'} stagger-${(index % 4) + 1}
                     ${selectedDomain === domain 
-                      ? 'border-primary bg-gradient-to-r from-primary/10 to-secondary/10 shadow-lg' 
-                      : 'border-border/50 hover:border-primary/30 hover:bg-primary/5'}`}
-                  onClick={() => setSelectedDomain(domain)}
+                      ? 'border-primary bg-gradient-to-r from-primary/10 to-secondary/10 shadow-lg'
+                      : selectedDomain && selectedDomain !== domain 
+                      ? 'border-border/20 bg-gray-100/50 opacity-50 cursor-not-allowed'
+                      : 'border-border/50 hover:border-primary/30 hover:bg-primary/5 cursor-pointer'}`}
                 >
                   <input
                     type="radio"
                     name="domain-selection"
                     value={domain}
                     checked={selectedDomain === domain}
-                    onChange={(e) => {
-                      if (e.target.checked) {
+                    disabled={selectedDomain && selectedDomain !== domain}
+                    onChange={() => {
+                      if (!selectedDomain {
                         setSelectedDomain(domain);
                     }
                     }}
-                    className="w-5 h-5 text-primary border-2 border-primary/30 focus:ring-primary/50"
+                    className="w-5 h-5 text-primary border-2 border-primary/30 focus:ring-primary/50 disabled:opacity-50 disabled:cursor-not-allowed"
                   />
-                  <span className="font-serif font-medium text-lg">{domain}</span>
+                  <span className={`font-serif font-medium text-lg ${selectedDomain && selectedDomain !== domain ? 'text-gray-400' : ''}`}>
+                    {domain}
+                  </span>
                 </label>
               ))}
             </div>
