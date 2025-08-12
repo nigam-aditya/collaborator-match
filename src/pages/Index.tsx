@@ -274,7 +274,7 @@ function App() {
               <button 
                 className={`w-full ${isAnalysisComplete ? 'btn-success' : 'btn-primary'} text-xl py-6`}
                 onClick={handleSubmit}
-                disabled={!selectedPaper || isButtonClicked}  // Updated disabled logic
+                disabled={!manuscript || !authors || !institutions || isButtonClicked}
               >
                 {isAnalysisComplete ? (
                   "Complete"
