@@ -388,7 +388,7 @@ function App() {
                     checked={selectedDomain === domain}
                     disabled={selectedDomain && selectedDomain !== domain}
                     onChange={() => {
-                      if (!selectedDomain {
+                      if (!selectedDomain) {
                         setSelectedDomain(domain);
                     }
                     }}
