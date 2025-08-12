@@ -8,7 +8,6 @@ function App() {
   const [mapping, setMapping] = useState(null);
   const [results, setResults] = useState([]);
   const [coiResults, setCoiResults] = useState(null);
-  const [selectedPaper, setSelectedPaper] = useState(null);
   const [isButtonClicked, setIsButtonClicked] = useState(false);
   const [selectedDomain, setSelectedDomain] = useState("");
   const [showDomainSelection, setShowDomainSelection] = useState(false);
