@@ -73,6 +73,7 @@ function App() {
       setShowDomainSelection(true);
       setResults([]);
       setCoiResults(null);
+      setIsAnalysisComplete(true);
       
       console.log("✅ State updated - label:", data.label, "mapping:", data.mapping);
     } catch (error) {
@@ -404,7 +405,7 @@ function App() {
                     Loading...
                   </div>
                 ) : (
-                  "Discover Qualified Reviewers"
+                  "Find reviewers"
                 )}
               </button>
             </div>
