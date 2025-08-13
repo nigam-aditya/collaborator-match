@@ -612,17 +612,8 @@ function App() {
                               <span className="text-muted-foreground italic">N/A</span>
                             )}
                           </td>
-                          <td>
-                            <div className="flex items-center gap-2">
-                              <span className="px-3 py-1 rounded-full bg-gradient-to-r from-accent/20 to-secondary/20 text-accent font-bold text-sm">
-                                {typeof r.h_index === 'number' ? r.h_index : 0}
-                              </span>
-                              {typeof r.h_index === 'number' && r.h_index > 50 && (
-                                <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-semibold">
-                                  High Impact
-                                </span>
-                              )}
-                            </div>
+                          <td className="text-muted-foreground font-medium">
+                            {typeof r.h_index === 'number' ? r.h_index : 0}
                           </td>
                         </tr>
                       );
