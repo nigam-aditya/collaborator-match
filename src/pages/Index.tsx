@@ -105,26 +105,12 @@ function App() {
 
       const data = await res.json();
       console.log("📦 Domain analysis response:", data);
-      setLastResponseKeys(Object.keys(data || {}));
 
       // --- Safe guards for table rendering ---
-      const authorsArr = Array.isArray(data.authors) ? data.authors : [];
-      setResults(authorsArr);
-
-      const cr = data.coi_results ?? {};
-      const direct_conflicts = Array.isArray(cr.direct_conflicts) ? cr.direct_conflicts : [];
-      const coworker_conflicts = Array.isArray(cr.coworker_conflicts) ? cr.coworker_conflicts : [];
-      const rejected_authors = Array.isArray(cr.rejected_authors) ? cr.rejected_authors : [];
-
-      setCoiResults({
-        total_checked: typeof cr.total_checked === 'number' ? cr.total_checked : authorsArr.length,
-        total_rejected: typeof cr.total_rejected === 'number' ? cr.total_rejected : rejected_authors.length,
-        direct_conflicts,
-        coworker_conflicts,
-        rejected_authors,
-      });
-
+      setResults(data.authors);
+      setCoiResults(data.coi_results);
       setIsDomainComplete(true);
+
     } catch (error) {
       console.error("ERROR", error);
       alert(`Error: ${error.message}`);
@@ -456,7 +442,7 @@ function App() {
         )}
 
         {/* COI Analysis Results */}
-        {Array.isArray(results) && results.length > 0 && coiResults && (
+        {results.length > 0 && coiResults && (
           <div className="glass-card p-12 rounded-3xl mb-12 slide-up-panel">
             <div className="flex items-center mb-10">
               <h2 className="text-3xl font-serif font-bold text-warning">Conflict of Interest Analysis</h2>
@@ -529,13 +515,13 @@ function App() {
             <p>Is array: {Array.isArray(results) ? 'Yes' : 'No'}</p>
             <p>Domain complete: {isDomainComplete ? 'Yes' : 'No'}</p>
             <p>COI total checked: {coiResults?.total_checked ?? 'N/A'}</p>
-            {Array.isArray(results) && results.length > 0 && (
+            {results.length > 0 && (
               <p>First author: {results[0]?.author || 'N/A'}</p>
             )}
           </div>
         )}
 
-        {Array.isArray(results) && results.length > 0 && (
+        {results.length > 0 && ( 
           <div className="glass-card p-12 rounded-3xl mb-12 scroll-reveal">
             <div className="flex items-center mb-10">
               <h2 className="text-3xl font-serif font-bold text-accent">Recommended Reviewers</h2>
