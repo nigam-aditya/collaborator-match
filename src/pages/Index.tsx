@@ -55,30 +55,31 @@ function App() {
       });
 
       console.log("📥 Response received, status:", res.status);
-      
       if (!res.ok) {
         throw new Error(`HTTP error! status: ${res.status}`);
       }
-      
+
       const data = await res.json();
       console.log("📦 Classification response:", data);
-      
+
       if (data.error) {
         throw new Error(`Backend error: ${data.error}`);
       }
-      
+
       setLabel(data.label);
       setMapping(data.mapping);
       setShowDomainSelection(true);
       setResults([]);
       setCoiResults(null);
       setIsAnalysisComplete(true);
-      
+
       console.log("✅ State updated - label:", data.label, "mapping:", data.mapping);
     } catch (error) {
       console.error("❌ ERROR in handleSubmit:", error);
       alert(`Error: ${error.message}`);
-      setIsButtonClicked(false); // Reset on error
+    } finally {
+      // Always release the spinner flag
+      setIsButtonClicked(false);
     }
   };
 
@@ -87,7 +88,7 @@ function App() {
       alert("Please select a domain first.");
       return;
     }
-    
+
     setIsDomainAnalysisClicked(true);
     try {
       console.log("🔍 Sending domain analysis request with domain:", selectedDomain);
@@ -97,14 +98,36 @@ function App() {
         body: JSON.stringify({ manuscript, authors, institutions, domain: selectedDomain }),
       });
 
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`);
+      }
+
       const data = await res.json();
       console.log("📦 Domain analysis response:", data);
-      setResults(data.authors);
-      setCoiResults(data.coi_results);
+
+      // --- Safe guards for table rendering ---
+      const authorsArr = Array.isArray(data.authors) ? data.authors : [];
+      setResults(authorsArr);
+
+      const cr = data.coi_results ?? {};
+      const direct_conflicts = Array.isArray(cr.direct_conflicts) ? cr.direct_conflicts : [];
+      const coworker_conflicts = Array.isArray(cr.coworker_conflicts) ? cr.coworker_conflicts : [];
+      const rejected_authors = Array.isArray(cr.rejected_authors) ? cr.rejected_authors : [];
+
+      setCoiResults({
+        total_checked: typeof cr.total_checked === 'number' ? cr.total_checked : authorsArr.length,
+        total_rejected: typeof cr.total_rejected === 'number' ? cr.total_rejected : rejected_authors.length,
+        direct_conflicts,
+        coworker_conflicts,
+        rejected_authors,
+      });
+
       setIsDomainComplete(true);
     } catch (error) {
       console.error("ERROR", error);
-      setIsDomainAnalysisClicked(false); // Reset on error
+      alert(`Error: ${error.message}`);
+    } finally {
+      setIsDomainAnalysisClicked(false);
     }
   };
 
@@ -274,7 +297,7 @@ function App() {
               <button 
                 className={`w-full ${isAnalysisComplete ? 'btn-success' : 'btn-primary'} text-xl py-6`}
                 onClick={handleSubmit}
-                disabled={!manuscript || !authors || !institutions || isButtonClicked}
+                disabled={!manuscript || !authors || !institutions}
               >
                 {isAnalysisComplete ? (
                   "Complete"
@@ -317,7 +340,7 @@ function App() {
                 <div className="font-serif font-bold text-xl text-accent mb-1">{mapping.domain_name}</div>
               </div>
               
-              {mapping.keywords && mapping.keywords.length > 0 && (
+              {Array.isArray(mapping.keywords) && mapping.keywords.length > 0 && (
                 <div className="bg-gradient-to-br from-card to-card/50 p-6 rounded-2xl border border-border/30 md:col-span-2 lg:col-span-2 scroll-reveal-left stagger-4">
                   <div className="text-sm font-medium text-muted-foreground mb-2">Research Keywords</div>
                   <div className="flex flex-wrap gap-2">
@@ -389,7 +412,7 @@ function App() {
                     onChange={() => {
                       if (!selectedDomain) {
                         setSelectedDomain(domain);
-                    }
+                      }
                     }}
                     className="w-5 h-5 text-primary border-2 border-primary/30 focus:ring-primary/50 disabled:opacity-50 disabled:cursor-not-allowed"
                   />
@@ -422,7 +445,7 @@ function App() {
         )}
 
         {/* COI Analysis Results */}
-        {results.length > 0 && coiResults && (
+        {Array.isArray(results) && results.length > 0 && coiResults && (
           <div className="glass-card p-12 rounded-3xl mb-12 slide-up-panel">
             <div className="flex items-center mb-10">
               <h2 className="text-3xl font-serif font-bold text-warning">Conflict of Interest Analysis</h2>
@@ -431,52 +454,52 @@ function App() {
             
             <div className="grid grid-cols-2 md:grid-cols-5 gap-6 mb-10">
               <div className="bg-gradient-to-br from-primary/10 to-primary/5 p-6 rounded-2xl text-center scroll-reveal-left stagger-1">
-                <div className="text-3xl font-bold text-primary font-serif">{coiResults.total_checked}</div>
+                <div className="text-3xl font-bold text-primary font-serif">{coiResults?.total_checked ?? 0}</div>
                 <div className="text-sm text-muted-foreground font-medium mt-1">Total Evaluated</div>
               </div>
               <div className="bg-gradient-to-br from-destructive/10 to-destructive/5 p-6 rounded-2xl text-center scroll-reveal-left stagger-2">
-                <div className="text-3xl font-bold text-destructive font-serif">{coiResults.total_rejected}</div>
+                <div className="text-3xl font-bold text-destructive font-serif">{coiResults?.total_rejected ?? 0}</div>
                 <div className="text-sm text-muted-foreground font-medium mt-1">Conflicts Found</div>
               </div>
               <div className="bg-gradient-to-br from-destructive/10 to-destructive/5 p-6 rounded-2xl text-center scroll-reveal stagger-3">
-                <div className="text-3xl font-bold text-destructive font-serif">{coiResults.direct_conflicts.length}</div>
+                <div className="text-3xl font-bold text-destructive font-serif">{coiResults?.direct_conflicts?.length ?? 0}</div>
                 <div className="text-sm text-muted-foreground font-medium mt-1">Direct</div>
               </div>
               <div className="bg-gradient-to-br from-accent/10 to-accent/5 p-6 rounded-2xl text-center scroll-reveal-right stagger-1">
-                <div className="text-3xl font-bold text-accent font-serif">{coiResults.coworker_conflicts.length}</div>
+                <div className="text-3xl font-bold text-accent font-serif">{coiResults?.coworker_conflicts?.length ?? 0}</div>
                 <div className="text-sm text-muted-foreground font-medium mt-1">Institutional</div>
               </div>
             </div>
             
-            {coiResults.rejected_authors.length > 0 && (
+            {coiResults?.rejected_authors?.length > 0 && (
               <div className="bg-gradient-to-br from-destructive/5 to-warning/5 border border-destructive/20 rounded-2xl p-8 scroll-reveal">
                 <h3 className="text-xl font-serif font-semibold mb-6 text-destructive flex items-center gap-3">
                   <span className="w-6 h-6 bg-destructive rounded-full flex items-center justify-center text-destructive-foreground text-sm">!</span>
                   Excluded Reviewers
                 </h3>
                 <div className="overflow-x-auto">
-                  <table className="academic-table">
+                  <table className="academic-table table-fixed w-full" aria-label="Excluded reviewers due to conflicts">
                     <thead>
                       <tr>
-                        <th className="font-serif">Author Name</th>
-                        <th className="font-serif">Conflict Type</th>
-                        <th className="font-serif">Reference ID</th>
+                        <th scope="col" className="font-serif">Author Name</th>
+                        <th scope="col" className="font-serif">Conflict Type</th>
+                        <th scope="col" className="font-serif">Reference ID</th>
                       </tr>
                     </thead>
                     <tbody>
                       {coiResults.rejected_authors.map((author, i) => (
-                        <tr key={i}>
-                          <td className="font-medium">{author.author}</td>
+                        <tr key={author.paper_id || author.author || i}>
+                          <td className="font-medium break-all">{author.author}</td>
                           <td>
                             <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
                               author.conflict_type === 'direct' ? 'bg-destructive/20 text-destructive' :
                               author.conflict_type === 'coworker' ? 'bg-accent/20 text-accent' :
                               'bg-primary/20 text-primary'
                             }`}>
-                              {author.conflict_type.replace('_', ' ').toUpperCase()}
+                              {(author.conflict_type || '').replace('_', ' ').toUpperCase()}
                             </span>
                           </td>
-                          <td className="font-mono text-sm text-muted-foreground">{author.paper_id}</td>
+                          <td className="font-mono text-sm text-muted-foreground break-all">{author.paper_id}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -488,7 +511,20 @@ function App() {
         )}
 
         {/* Reviewer Results */}
-        {results.length > 0 && (
+        {process.env.NODE_ENV === 'development' && (
+          <div className="bg-yellow-100 p-4 mb-4 rounded border">
+            <h4 className="font-bold">🔍 Debug Info:</h4>
+            <p>Results length: {Array.isArray(results) ? results.length : 0}</p>
+            <p>Is array: {Array.isArray(results) ? 'Yes' : 'No'}</p>
+            <p>Domain complete: {isDomainComplete ? 'Yes' : 'No'}</p>
+            <p>COI total checked: {coiResults?.total_checked ?? 'N/A'}</p>
+            {Array.isArray(results) && results.length > 0 && (
+              <p>First author: {results[0]?.author || 'N/A'}</p>
+            )}
+          </div>
+        )}
+
+        {Array.isArray(results) && results.length > 0 && (
           <div className="glass-card p-12 rounded-3xl mb-12 scroll-reveal">
             <div className="flex items-center mb-10">
               <h2 className="text-3xl font-serif font-bold text-accent">Recommended Reviewers</h2>
@@ -502,95 +538,99 @@ function App() {
             </div>
             
             <div className="overflow-x-auto scroll-reveal-right">
-              <table className="academic-table">
+              <table className="academic-table table-fixed w-full" aria-label="Recommended reviewers">
                 <thead>
                   <tr>
-                    <th className="font-serif">Name</th>
-                    <th className="font-serif">Score</th>
-                    <th className="font-serif">Domain</th>
-                    <th className="font-serif">Profile</th>
-                    <th className="font-serif">ORCID</th>
-                    <th className="font-serif">Paper</th>
-                    <th className="font-serif">h-index</th>
+                    <th scope="col" className="font-serif">Name</th>
+                    <th scope="col" className="font-serif">Score</th>
+                    <th scope="col" className="font-serif">Domain</th>
+                    <th scope="col" className="font-serif">Profile</th>
+                    <th scope="col" className="font-serif">ORCID</th>
+                    <th scope="col" className="font-serif">Paper</th>
+                    <th scope="col" className="font-serif">H-index</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {results.map((r, i) => (
-                    <tr key={i} className={`scroll-reveal stagger-${(i % 4) + 1}`}>
-                      <td className="font-semibold text-lg">{r.author}</td>
-                      <td>
-                        <div className="flex items-center gap-3">
-                          <span className="px-4 py-2 rounded-full bg-gradient-to-r from-primary to-secondary text-primary-foreground font-bold text-sm">
-                            {r.score?.toFixed(3)}
-                          </span>
-                          <div className="w-16 h-2 bg-muted rounded-full overflow-hidden">
-                            <div 
-                              className="h-full bg-gradient-to-r from-primary to-secondary transition-all duration-1000"
-                              style={{ width: `${Math.min(((r.score || 0) * 100), 100)}%` }}
-                            ></div>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="text-muted-foreground font-medium">{r.domain || "Unknown"}</td>
-                      <td>
-                        {r.author_id ? (
-                          <a 
-                            href={r.author_id} 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-primary hover:text-secondary transition-colors duration-300 font-medium underline decoration-primary/30 hover:decoration-secondary"
-                          >
-                            View Profile
-                            <span className="text-xs">↗</span>
-                          </a>
-                        ) : (
-                          <span className="text-muted-foreground italic">N/A</span>
-                        )}
-                      </td>
-                      <td>
-                        {r.orcid ? (
-                          <a 
-                            href={r.orcid}
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-secondary hover:text-primary transition-colors duration-300 font-medium underline decoration-secondary/30 hover:decoration-primary font-mono text-sm"
-                          >
-                            {r.orcid}
-                            <span className="text-xs">↗</span>
-                          </a>
-                        ) : (
-                          <span className="text-muted-foreground italic">N/A</span>
-                        )}
-                      </td>
-                      <td>
-                        {r.paper_id ? (
-                          <a 
-                            href={r.paper_id}
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-accent hover:text-primary transition-colors duration-300 font-medium underline decoration-accent/30 hover:decoration-primary font-mono text-sm"
-                          >
-                            View Paper
-                            <span className="text-xs">↗</span>
-                          </a>
-                        ) : (
-                          <span className="text-muted-foreground italic">N/A</span>
-                        )}
-                      </td>
-                      <td>
-                        <div className="flex items-center gap-2">
-                          <span className="px-3 py-1 rounded-full bg-gradient-to-r from-accent/20 to-secondary/20 text-accent font-bold text-sm">
-                            {r.h_index || 0}
-                          </span>
-                          {r.h_index > 50 && (
-                            <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-semibold">
-                              High Impact
+                  {results.map((r, i) => {
+                    const score = typeof r.score === 'number' ? r.score : 0;
+                    const scorePct = Math.min(Math.max(score * 100, 0), 100);
+                    return (
+                      <tr key={r.orcid || r.author_id || `${r.author}-${i}`} className={`scroll-reveal stagger-${(i % 4) + 1}`}>
+                        <td className="font-semibold text-lg break-all">{r.author}</td>
+                        <td>
+                          <div className="flex items-center gap-3">
+                            <span className="px-4 py-2 rounded-full bg-gradient-to-r from-primary to-secondary text-primary-foreground font-bold text-sm">
+                              {typeof r.score === 'number' ? score.toFixed(3) : '—'}
                             </span>
+                            <div className="w-16 h-2 bg-muted rounded-full overflow-hidden">
+                              <div 
+                                className="h-full bg-gradient-to-r from-primary to-secondary transition-all duration-1000"
+                                style={{ width: `${scorePct}%` }}
+                              ></div>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="text-muted-foreground font-medium">{r.domain || "Unknown"}</td>
+                        <td className="break-all">
+                          {r.author_id ? (
+                            <a 
+                              href={r.author_id} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 text-primary hover:text-secondary transition-colors duration-300 font-medium underline decoration-primary/30 hover:decoration-secondary"
+                            >
+                              View Profile
+                              <span className="text-xs">↗</span>
+                            </a>
+                          ) : (
+                            <span className="text-muted-foreground italic">N/A</span>
                           )}
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
+                        </td>
+                        <td className="break-all">
+                          {r.orcid ? (
+                            <a 
+                              href={r.orcid}
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 text-secondary hover:text-primary transition-colors duration-300 font-medium underline decoration-secondary/30 hover:decoration-primary font-mono text-sm"
+                            >
+                              {r.orcid}
+                              <span className="text-xs">↗</span>
+                            </a>
+                          ) : (
+                            <span className="text-muted-foreground italic">N/A</span>
+                          )}
+                        </td>
+                        <td className="break-all">
+                          {r.paper_id ? (
+                            <a 
+                              href={r.paper_id}
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 text-accent hover:text-primary transition-colors duration-300 font-medium underline decoration-accent/30 hover:decoration-primary font-mono text-sm"
+                            >
+                              View Paper
+                              <span className="text-xs">↗</span>
+                            </a>
+                          ) : (
+                            <span className="text-muted-foreground italic">N/A</span>
+                          )}
+                        </td>
+                        <td>
+                          <div className="flex items-center gap-2">
+                            <span className="px-3 py-1 rounded-full bg-gradient-to-r from-accent/20 to-secondary/20 text-accent font-bold text-sm">
+                              {typeof r.h_index === 'number' ? r.h_index : 0}
+                            </span>
+                            {typeof r.h_index === 'number' && r.h_index > 50 && (
+                              <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-semibold">
+                                High Impact
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -598,7 +638,7 @@ function App() {
         )}
 
         {/* Clear and Restart */}
-        {(mapping || results.length > 0) && (
+        {(mapping || (Array.isArray(results) && results.length > 0)) && (
           <div className="text-center scroll-reveal">
             <button 
               className="btn-danger text-xl px-12 py-6"
