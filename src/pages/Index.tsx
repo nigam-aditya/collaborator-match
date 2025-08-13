@@ -542,7 +542,6 @@ function App() {
                       <th scope="col" className="font-serif">Domain</th>
                       <th scope="col" className="font-serif">Profile</th>
                       <th scope="col" className="font-serif">ORCID</th>
-                      <th scope="col" className="font-serif">Paper</th>
                       <th scope="col" className="font-serif">H-index</th>
                     </tr>
                   </thead>
@@ -591,21 +590,6 @@ function App() {
                                 className="inline-flex items-center gap-2 text-secondary hover:text-primary transition-colors duration-300 font-medium underline decoration-secondary/30 hover:decoration-primary font-mono text-sm"
                               >
                                 {r.orcid}
-                                <span className="text-xs">↗</span>
-                              </a>
-                            ) : (
-                              <span className="text-muted-foreground italic">N/A</span>
-                            )}
-                          </td>
-                          <td className="break-all">
-                            {r.paper_id ? (
-                              <a 
-                                href={r.paper_id}
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 text-accent hover:text-primary transition-colors duration-300 font-medium underline decoration-accent/30 hover:decoration-primary font-mono text-sm"
-                              >
-                                View Paper
                                 <span className="text-xs">↗</span>
                               </a>
                             ) : (
