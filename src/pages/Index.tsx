@@ -506,7 +506,6 @@ function App() {
             )}
           </div>
         )}
-
         {/* Reviewer Results */}
         {process.env.NODE_ENV === 'development' && (
           <div className="bg-yellow-100 p-4 mb-4 rounded border">
@@ -521,118 +520,118 @@ function App() {
           </div>
         )}
 
-        {results.length > 0 && ( 
-          <div className="glass-card p-12 rounded-3xl mb-12 scroll-reveal">
-            <div className="flex items-center mb-10">
-              <h2 className="text-3xl font-serif font-bold text-accent">Recommended Reviewers</h2>
-              <div className="flex-1 h-px bg-gradient-to-r from-accent/20 to-transparent ml-6"></div>
-            </div>
-            
-            <div className="bg-gradient-to-r from-accent/5 to-secondary/5 border border-accent/20 rounded-2xl p-8 mb-10 scroll-reveal-left">
-              <p className="text-muted-foreground text-lg leading-relaxed font-serif">
-                The following researchers have been matched for your manuscript. 
-              </p>
-            </div>
-            
-            <div className="overflow-x-auto scroll-reveal-right">
-              <table className="academic-table table-fixed w-full" aria-label="Recommended reviewers">
-                <thead>
-                  <tr>
-                    <th scope="col" className="font-serif">Name</th>
-                    <th scope="col" className="font-serif">Score</th>
-                    <th scope="col" className="font-serif">Domain</th>
-                    <th scope="col" className="font-serif">Profile</th>
-                    <th scope="col" className="font-serif">ORCID</th>
-                    <th scope="col" className="font-serif">Paper</th>
-                    <th scope="col" className="font-serif">H-index</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {results.map((r, i) => {
-                    const score = typeof r.score === 'number' ? r.score : 0;
-                    const scorePct = Math.min(Math.max(score * 100, 0), 100);
-                    return (
-                      <tr key={r.orcid || r.author_id || `${r.author}-${i}`} className={`scroll-reveal stagger-${(i % 4) + 1}`}>
-                        <td className="font-semibold text-lg break-all">{r.author}</td>
-                        <td>
-                          <div className="flex items-center gap-3">
-                            <span className="px-4 py-2 rounded-full bg-gradient-to-r from-primary to-secondary text-primary-foreground font-bold text-sm">
-                              {typeof r.score === 'number' ? score.toFixed(3) : '—'}
-                            </span>
-                            <div className="w-16 h-2 bg-muted rounded-full overflow-hidden">
-                              <div 
-                                className="h-full bg-gradient-to-r from-primary to-secondary transition-all duration-1000"
-                                style={{ width: `${scorePct}%` }}
-                              ></div>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="text-muted-foreground font-medium">{r.domain || "Unknown"}</td>
-                        <td className="break-all">
-                          {r.author_id ? (
-                            <a 
-                              href={r.author_id} 
-                              target="_blank" 
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-primary hover:text-secondary transition-colors duration-300 font-medium underline decoration-primary/30 hover:decoration-secondary"
-                            >
-                              View Profile
-                              <span className="text-xs">↗</span>
-                            </a>
-                          ) : (
-                            <span className="text-muted-foreground italic">N/A</span>
-                          )}
-                        </td>
-                        <td className="break-all">
-                          {r.orcid ? (
-                            <a 
-                              href={r.orcid}
-                              target="_blank" 
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-secondary hover:text-primary transition-colors duration-300 font-medium underline decoration-secondary/30 hover:decoration-primary font-mono text-sm"
-                            >
-                              {r.orcid}
-                              <span className="text-xs">↗</span>
-                            </a>
-                          ) : (
-                            <span className="text-muted-foreground italic">N/A</span>
-                          )}
-                        </td>
-                        <td className="break-all">
-                          {r.paper_id ? (
-                            <a 
-                              href={r.paper_id}
-                              target="_blank" 
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-accent hover:text-primary transition-colors duration-300 font-medium underline decoration-accent/30 hover:decoration-primary font-mono text-sm"
-                            >
-                              View Paper
-                              <span className="text-xs">↗</span>
-                            </a>
-                          ) : (
-                            <span className="text-muted-foreground italic">N/A</span>
-                          )}
-                        </td>
-                        <td>
-                          <div className="flex items-center gap-2">
-                            <span className="px-3 py-1 rounded-full bg-gradient-to-r from-accent/20 to-secondary/20 text-accent font-bold text-sm">
-                              {typeof r.h_index === 'number' ? r.h_index : 0}
-                            </span>
-                            {typeof r.h_index === 'number' && r.h_index > 50 && (
-                              <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-semibold">
-                                High Impact
+          {results.length > 0 && ( 
+            <div className="glass-card p-12 rounded-3xl mb-12">
+              <div className="flex items-center mb-10">
+                <h2 className="text-3xl font-serif font-bold text-accent">Recommended Reviewers</h2>
+                <div className="flex-1 h-px bg-gradient-to-r from-accent/20 to-transparent ml-6"></div>
+              </div>
+              
+              <div className="bg-gradient-to-r from-accent/5 to-secondary/5 border border-accent/20 rounded-2xl p-8 mb-10">
+                <p className="text-muted-foreground text-lg leading-relaxed font-serif">
+                  The following researchers have been matched for your manuscript. 
+                </p>
+              </div>
+              
+              <div className="overflow-x-auto">
+                <table className="academic-table table-fixed w-full" aria-label="Recommended reviewers">
+                  <thead>
+                    <tr>
+                      <th scope="col" className="font-serif">Name</th>
+                      <th scope="col" className="font-serif">Score</th>
+                      <th scope="col" className="font-serif">Domain</th>
+                      <th scope="col" className="font-serif">Profile</th>
+                      <th scope="col" className="font-serif">ORCID</th>
+                      <th scope="col" className="font-serif">Paper</th>
+                      <th scope="col" className="font-serif">H-index</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {results.map((r, i) => {
+                      const score = typeof r.score === 'number' ? r.score : 0;
+                      const scorePct = Math.min(Math.max(score * 100, 0), 100);
+                      return (
+                        <tr key={r.orcid || r.author_id || `${r.author}-${i}`}>
+                          <td className="font-semibold text-lg break-all">{r.author}</td>
+                          <td>
+                            <div className="flex items-center gap-3">
+                              <span className="px-4 py-2 rounded-full bg-gradient-to-r from-primary to-secondary text-primary-foreground font-bold text-sm">
+                                {typeof r.score === 'number' ? score.toFixed(3) : '—'}
                               </span>
+                              <div className="w-16 h-2 bg-muted rounded-full overflow-hidden">
+                                <div 
+                                  className="h-full bg-gradient-to-r from-primary to-secondary"
+                                  style={{ width: `${scorePct}%` }}
+                                ></div>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="text-muted-foreground font-medium">{r.domain || "Unknown"}</td>
+                          <td className="break-all">
+                            {r.author_id ? (
+                              <a 
+                                href={r.author_id} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 text-primary hover:text-secondary transition-colors duration-300 font-medium underline decoration-primary/30 hover:decoration-secondary"
+                              >
+                                View Profile
+                                <span className="text-xs">↗</span>
+                              </a>
+                            ) : (
+                              <span className="text-muted-foreground italic">N/A</span>
                             )}
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                          </td>
+                          <td className="break-all">
+                            {r.orcid ? (
+                              <a 
+                                href={r.orcid}
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 text-secondary hover:text-primary transition-colors duration-300 font-medium underline decoration-secondary/30 hover:decoration-primary font-mono text-sm"
+                              >
+                                {r.orcid}
+                                <span className="text-xs">↗</span>
+                              </a>
+                            ) : (
+                              <span className="text-muted-foreground italic">N/A</span>
+                            )}
+                          </td>
+                          <td className="break-all">
+                            {r.paper_id ? (
+                              <a 
+                                href={r.paper_id}
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 text-accent hover:text-primary transition-colors duration-300 font-medium underline decoration-accent/30 hover:decoration-primary font-mono text-sm"
+                              >
+                                View Paper
+                                <span className="text-xs">↗</span>
+                              </a>
+                            ) : (
+                              <span className="text-muted-foreground italic">N/A</span>
+                            )}
+                          </td>
+                          <td>
+                            <div className="flex items-center gap-2">
+                              <span className="px-3 py-1 rounded-full bg-gradient-to-r from-accent/20 to-secondary/20 text-accent font-bold text-sm">
+                                {typeof r.h_index === 'number' ? r.h_index : 0}
+                              </span>
+                              {typeof r.h_index === 'number' && r.h_index > 50 && (
+                                <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-semibold">
+                                  High Impact
+                                </span>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
         {/* Clear and Restart */}
         {(mapping || (Array.isArray(results) && results.length > 0)) && (
