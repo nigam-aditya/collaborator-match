@@ -14,6 +14,7 @@ function App() {
   const [isDomainAnalysisClicked, setIsDomainAnalysisClicked] = useState(false);
   const [isAnalysisComplete, setIsAnalysisComplete] = useState(false);
   const [isDomainComplete, setIsDomainComplete] = useState(false);
+  const [lastResponseKeys, setLastResponseKeys] = useState(null);
   
   const domains = [
     "Social Sciences",
@@ -104,6 +105,7 @@ function App() {
 
       const data = await res.json();
       console.log("📦 Domain analysis response:", data);
+      setLastResponseKeys(Object.keys(data || {}));
 
       // --- Safe guards for table rendering ---
       const authorsArr = Array.isArray(data.authors) ? data.authors : [];
@@ -441,6 +443,15 @@ function App() {
                 )}
               </button>
             </div>
+          </div>
+        )}
+
+        {isDomainComplete && Array.isArray(results) && results.length === 0 && (
+          <div className="glass-card p-8 rounded-3xl mb-12 border border-warning/30">
+            <h3 className="text-xl font-serif font-semibold mb-2 text-warning">No reviewer rows parsed</h3>
+            <p className="text-muted-foreground">
+              The request succeeded but the response did not contain a recognized authors array. Fields present: {Array.isArray(lastResponseKeys) ? lastResponseKeys.join(', ') : '—'}
+            </p>
           </div>
         )}
 
