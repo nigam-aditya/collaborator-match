@@ -35,7 +35,7 @@ function App() {
     setError(null);
     setResults([]);
     try {
-      const res = await fetch("http://127.0.0.1:5001/run_pipeline", {
+      const res = await fetch("https://modal.com/apps/peer-match/main/deployed/expertise-api/run_pipeline", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ manuscript, authors, institutions, keywords }),
