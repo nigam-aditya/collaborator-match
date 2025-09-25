@@ -30,29 +30,63 @@ function App() {
     return () => observer.disconnect();
   }, [results]);
 
-  const handleSubmit = async () => {
-    setIsLoading(true);
-    setError(null);
-    setResults([]);
-    try {
-      const res = await fetch("https://peer-match--expertise-api-flask-server.modal.run/run_pipeline", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ manuscript, authors, institutions, keywords }),
-      });
-      if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-      const data = await res.json();
+const handleSubmit = async () => {
+  setIsLoading(true);
+  setError(null);
+  setResults([]);
+  
+  try {
+    // 1. Start the job and get job ID
+    const startRes = await fetch("https://peer-match--expertise-api-flask-server.modal.run/start_pipeline", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ manuscript, authors, institutions, keywords }),
+    });
+    
+    if (!startRes.ok) throw new Error(`HTTP error! status: ${startRes.status}`);
+    const startData = await startRes.json();
+    
+    if (startData.error) throw new Error(startData.error);
+    
+    const jobId = startData.job_id;
+    console.log("Job started with ID:", jobId);
+    
+    // 2. Poll for results every 5 seconds
+    const pollInterval = setInterval(async () => {
+      try {
+        const pollRes = await fetch(`https://peer-match--expertise-api-flask-server.modal.run/check_result/${jobId}`);
+        const pollData = await pollRes.json();
+        
+        if (pollData.status === "completed") {
+          // Job is done!
+          clearInterval(pollInterval);
+          setResults(pollData.authors || []);
+          setIsLoading(false);
+        } else if (pollData.status === "error") {
+          // Job failed
+          clearInterval(pollInterval);
+          setError(pollData.error || "Job failed");
+          setIsLoading(false);
+        }
+        // If status is "pending", do nothing - keep polling
+      } catch (err) {
+        console.error("Polling error:", err);
+      }
+    }, 5000); // Check every 5 seconds
+    
+    // Optional: Add timeout (e.g., 10 minutes)
+    // setTimeout(() => {
+    //   clearInterval(pollInterval);
+    //   setError("Job timed out after 10 minutes");
+    //   setIsLoading(false);
+    // }, 10 * 60 * 1000);
+    
+  } catch (err) {
+    setError(err.message || "Unknown error");
+    setIsLoading(false);
+  }
+};
 
-      console.log("API response:", data); 
-
-      if (data.error) throw new Error(data.error);
-      setResults(data.authors || []);
-    } catch (err) {
-      setError(err.message || "Unknown error");
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   const handleClear = () => {
     setManuscript("");
