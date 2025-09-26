@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 function App() {
   const [manuscript, setManuscript] = useState("");
   const [authors, setAuthors] = useState("");
-  const [institutions, setInstitutions] = useState("");
+  // const [institutions, setInstitutions] = useState("");
   const [keywords, setKeywords] = useState("");
   const [results, setResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -40,7 +40,7 @@ const handleSubmit = async () => {
     const startRes = await fetch("https://peer-match--expertise-api-flask-server.modal.run/start_pipeline", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ manuscript, authors, institutions, keywords }),
+      body: JSON.stringify({ manuscript, authors, keywords }),
     });
     
     if (!startRes.ok) throw new Error(`HTTP error! status: ${startRes.status}`);
@@ -91,7 +91,7 @@ const handleSubmit = async () => {
   const handleClear = () => {
     setManuscript("");
     setAuthors("");
-    setInstitutions("");
+    // setInstitutions("");
     setKeywords("");
     setResults([]);
     setError(null);
@@ -164,7 +164,8 @@ const handleSubmit = async () => {
                 />
                 <p className="text-sm text-muted-foreground mt-2 italic">One per line</p>
               </div>
-
+              
+              {/* 
               <div className="scroll-reveal-right stagger-2">
                 <label className="block text-lg font-semibold mb-4 text-foreground">
                   Institutional Affiliations
@@ -178,27 +179,31 @@ const handleSubmit = async () => {
                 />
                 <p className="text-sm text-muted-foreground mt-2 italic">One per line</p>
               </div>
+              */} 
+
+              <div className="scroll-reveal-left stagger-2">
+                <label className="block text-lg font-semibold mb-4 text-foreground">
+                  Keywords
+                </label>
+                <textarea
+                  className="simple-input min-h-[140px] resize-y"
+                  rows={6}
+                  value={keywords}
+                  onChange={(e) => setKeywords(e.target.value)}
+                  placeholder="Sentiment Analysis, BERT"
+                />
+                <p className="text-sm text-muted-foreground mt-2 italic">One per line</p>
+              </div>  
 
             </div>
+               
 
-            <div className="scroll-reveal-left stagger-2">
-              <label className="block text-lg font-semibold mb-4 text-foreground">
-                Keywords
-              </label>
-              <textarea
-                className="simple-input resize-y"
-                rows={4}
-                value={keywords}
-                onChange={(e) => setKeywords(e.target.value)}
-                placeholder="Enter keywords - one per line"
-              />
-            </div>
 
             <div className="pt-6 scroll-reveal stagger-3">
               <button 
                 className={`w-full btn-primary text-xl py-6`}
                 onClick={handleSubmit}
-                disabled={isLoading || !manuscript || !authors || !institutions}
+                disabled={isLoading || !manuscript || !authors}
               >
                 {isLoading ? (
                   <div className="flex items-center justify-center gap-2">
@@ -302,7 +307,7 @@ const handleSubmit = async () => {
 
 
         {/* Clear Button */}
-        {(results.length > 0 || manuscript || authors || institutions || keywords) && (
+        {(results.length > 0 || manuscript || authors || keywords) && (
           <div className="text-center scroll-reveal">
             <button
               className="btn-danger text-xl px-12 py-6"
