@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 
 function App() {
-  const [manuscript, setManuscript] = useState("");
-  const [authors, setAuthors] = useState("");
-  // const [institutions, setInstitutions] = useState("");
-  const [keywords, setKeywords] = useState("");
+  const [description, setdescription] = useState("");
+  // const [authors, setAuthors] = useState("");
+  const [inst, setInst] = useState("");
+  // const [keywords, setKeywords] = useState("");
   const [results, setResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -37,10 +37,10 @@ const handleSubmit = async () => {
   
   try {
     // 1. Start the job and get job ID
-    const startRes = await fetch("https://peer-match--expertise-api-flask-server.modal.run/start_pipeline", {
+    const startRes = await fetch("https://peer-match--collaborator-api-flask-server-dev.modal.run/start_pipeline", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ manuscript, authors, keywords }),
+      body: JSON.stringify({ description, inst }),
     });
     
     if (!startRes.ok) throw new Error(`HTTP error! status: ${startRes.status}`);
@@ -54,7 +54,7 @@ const handleSubmit = async () => {
     // 2. Poll for results every 5 seconds
     const pollInterval = setInterval(async () => {
       try {
-        const pollRes = await fetch(`https://peer-match--expertise-api-flask-server.modal.run/check_result/${jobId}`);
+        const pollRes = await fetch(`https://peer-match--collaborator-api-flask-server-dev.modal.run/check_result/${jobId}`);
         const pollData = await pollRes.json();
         
         if (pollData.status === "completed") {
@@ -89,10 +89,10 @@ const handleSubmit = async () => {
 
 
   const handleClear = () => {
-    setManuscript("");
-    setAuthors("");
-    // setInstitutions("");
-    setKeywords("");
+    setdescription("");
+    // setAuthors("");
+    setInst("");
+    // setKeywords("");
     setResults([]);
     setError(null);
   };
@@ -111,9 +111,9 @@ const handleSubmit = async () => {
         <div className="relative max-w-6xl mx-auto px-8 py-24 text-center">
           <div>
             <h1 className="text-7xl font-bold mb-8 text-foreground leading-tight font-serif">
-              Academic Peer Reviewer
+              Find Your Research
               <br />
-              Matching Platform
+              Collaborators
             </h1>
           </div>
 
@@ -131,26 +131,26 @@ const handleSubmit = async () => {
         {/* Input Section */}
         <div className="glass-card p-12 rounded-3xl mb-12 slide-up-panel">
           <div className="flex items-center mb-10">
-            <h2 className="text-3xl font-serif font-bold text-primary">Manuscript Submission</h2>
+            <h2 className="text-3xl font-serif font-bold text-primary">Research Description</h2>
             <div className="flex-1 h-px bg-gradient-to-r from-primary/20 to-transparent ml-6"></div>
           </div>
           
           <div className="space-y-8">
             <div className="scroll-reveal-left stagger-1">
               <label className="block text-lg font-semibold mb-4 text-foreground">
-                Research Abstract
+                Descirbe the research for which you want collaborators...
               </label>
               <textarea
                 className="simple-input min-h-[180px] resize-y text-base leading-relaxed"
                 rows={8}
-                value={manuscript}
-                onChange={(e) => setManuscript(e.target.value)}
+                value={description}
+                onChange={(e) => setdescription(e.target.value)}
                 placeholder="Please enter your manuscript abstract here"
               />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-
+              {/* 
               <div className="scroll-reveal-left stagger-2">
                 <label className="block text-lg font-semibold mb-4 text-foreground">
                   Author Names
@@ -164,23 +164,23 @@ const handleSubmit = async () => {
                 />
                 <p className="text-sm text-muted-foreground mt-2 italic">One per line</p>
               </div>
-              
-              {/* 
+              */} 
+               
               <div className="scroll-reveal-right stagger-2">
                 <label className="block text-lg font-semibold mb-4 text-foreground">
-                  Institutional Affiliations
+                  Institute
                 </label>
                 <textarea
                   className="simple-input min-h-[140px] resize-y"
                   rows={6}
-                  value={institutions}
-                  onChange={(e) => setInstitutions(e.target.value)}
+                  value={inst}
+                  onChange={(e) => setInst(e.target.value)}
                   placeholder="University of Manchester"
                 />
-                <p className="text-sm text-muted-foreground mt-2 italic">One per line</p>
+                
               </div>
-              */} 
-
+              
+              {/*  
               <div className="scroll-reveal-left stagger-2">
                 <label className="block text-lg font-semibold mb-4 text-foreground">
                   Keywords
@@ -194,6 +194,7 @@ const handleSubmit = async () => {
                 />
                 <p className="text-sm text-muted-foreground mt-2 italic">One per line</p>
               </div>  
+              */}
 
             </div>
                
@@ -203,15 +204,15 @@ const handleSubmit = async () => {
               <button 
                 className={`w-full btn-primary text-xl py-6`}
                 onClick={handleSubmit}
-                disabled={isLoading || !manuscript || !authors}
+                disabled={isLoading || !description || !inst}
               >
                 {isLoading ? (
                   <div className="flex items-center justify-center gap-2">
                     <div className="spinner"></div>
-                    Finding Reviewers...
+                    Finding Collaborators...
                   </div>
                 ) : (
-                  "Find Reviewers"
+                  "Find Collaborators"
                 )}
               </button>
             </div>
@@ -234,13 +235,13 @@ const handleSubmit = async () => {
         {results.length > 0 && (
           <div className="glass-card p-12 rounded-3xl mb-12">
             <div className="flex items-center mb-10">
-              <h2 className="text-3xl font-serif font-bold text-accent">Recommended Reviewers</h2>
+              <h2 className="text-3xl font-serif font-bold text-accent">Recommended Collaborators</h2>
               <div className="flex-1 h-px bg-gradient-to-r from-accent/20 to-transparent ml-6"></div>
             </div>
 
             <div className="bg-gradient-to-r from-accent/5 to-secondary/5 border border-accent/20 rounded-2xl p-8 mb-10">
               <p className="text-muted-foreground text-lg leading-relaxed font-serif">
-                The following researchers have been matched for your manuscript.
+                The following collaborators have been matched for your research description.
               </p>
             </div>
 
@@ -250,8 +251,6 @@ const handleSubmit = async () => {
                 <col style={{ width: "22%" }} />
                 <col style={{ width: "8%" }} />
                 <col style={{ width: "14%" }} />
-                <col style={{ width: "24%" }} />
-                <col style={{ width: "7%" }} />
                 <col style={{ width: "25%" }} />
               </colgroup>
               <thead>
@@ -259,8 +258,6 @@ const handleSubmit = async () => {
                   <th className="font-serif text-left">Name</th>
                   <th className="font-serif text-left">Score</th>
                   <th className="font-serif text-left">Author ID</th>
-                  <th className="font-serif text-left">ORCID</th>
-                  <th className="font-serif text-left">H-index</th>
                   <th className="font-serif text-left">Relevant Work</th>
                 </tr>
               </thead>
@@ -276,17 +273,6 @@ const handleSubmit = async () => {
                           View Profile ↗
                         </a>
                       ) : "N/A"}
-                    </td>
-                    <td style={{ overflowWrap: "anywhere" }}>
-                      {r.orcid ? (
-                        <a href={r.orcid} target="_blank" rel="noopener noreferrer"
-                          className="text-secondary underline decoration-secondary/30 hover:decoration-primary font-mono text-sm">
-                          {r.orcid}
-                        </a>
-                      ) : "N/A"}
-                    </td>
-                    <td style={{ textAlign: "center", whiteSpace: "nowrap" }}>
-                      {typeof r.h_index === "number" ? r.h_index : "N/A"}
                     </td>
                     <td style={{ overflowWrap: "anywhere" }}>
                       {r.paper_id ? (
@@ -307,7 +293,7 @@ const handleSubmit = async () => {
 
 
         {/* Clear Button */}
-        {(results.length > 0 || manuscript || authors || keywords) && (
+        {(results.length > 0 || description || inst ) && (
           <div className="text-center scroll-reveal">
             <button
               className="btn-danger text-xl px-12 py-6"
