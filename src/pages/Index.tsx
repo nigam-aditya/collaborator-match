@@ -37,7 +37,7 @@ const handleSubmit = async () => {
   
   try {
     // 1. Start the job and get job ID
-    const startRes = await fetch("https://peer-match--collaborator-api-flask-server-dev.modal.run/start_pipeline", {
+    const startRes = await fetch("https://peer-match--collaborator-api-flask-server.modal.run/start_pipeline", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ description, inst }),
@@ -54,7 +54,7 @@ const handleSubmit = async () => {
     // 2. Poll for results every 5 seconds
     const pollInterval = setInterval(async () => {
       try {
-        const pollRes = await fetch(`https://peer-match--collaborator-api-flask-server-dev.modal.run/check_result/${jobId}`);
+        const pollRes = await fetch(`https://peer-match--collaborator-api-flask-server.modal.run/check_result/${jobId}`);
         const pollData = await pollRes.json();
         
         if (pollData.status === "completed") {
